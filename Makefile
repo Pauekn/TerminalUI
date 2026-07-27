@@ -1,16 +1,18 @@
 CC = gcc
 CFLAGS = -std=c17 -Wall -Wextra -Werror -Wpedantic -g
 
-SOURCES = terminalUi.c
+LIBRARY = libterminalui.a
+OBJECTS = terminalUi.o
 
-game:
-	$(CC) $(CFLAGS) $(SOURCES) -o game
+.PHONY: all clean
 
-run: game
-	./game
+all: $(LIBRARY)
+
+$(LIBRARY): $(OBJECTS)
+	ar rcs $(LIBRARY) $(OBJECTS)
+
+terminalUi.o: terminalUi.c terminalUi.h
+	$(CC) $(CFLAGS) -c terminalUi.c -o terminalUi.o
 
 clean:
-	rm -f game
-
-
-
+	rm -f $(OBJECTS) $(LIBRARY)
