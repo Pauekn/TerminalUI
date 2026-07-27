@@ -51,3 +51,43 @@ void termUiRestoreCursorPosition(void) { printf("\033[u"); }
 void termUiClearScreen(void) { printf("\033[2J"); }
 void termUiMoveCursorHome(void) { printf("\033[H"); }
 void termUiClearScreenAndHome(void) { printf("\033[2J\033[H"); }
+
+static void printCharacterWithoutMovingCursor(char character) {
+    printf("%c", character);
+    termUiMoveCursorLeft(1);
+}
+
+static void termUiAddHorizontalPadding(char paddingSymbol, int lengthToPad) {
+
+    for (int i = 0; i < lengthToPad; i++) {
+        printf("%c", paddingSymbol);
+    }
+}
+void termUiDrawHorizontalBorder(int borderLength) {
+    int width = borderLength;
+    printf("+");
+
+    termUiAddHorizontalPadding('-', width - 2);
+    printf("+");
+}
+
+static void termUiAddVerticalPadding(char paddingSymbol, int heightToPad) {
+    for (int i = 0; i < heightToPad; i++) {
+        printCharacterWithoutMovingCursor(paddingSymbol);
+        termUiMoveCursorDown(1);
+    }
+}
+void termUiDrawVerticalBorder(int borderHeight) {
+    printCharacterWithoutMovingCursor('+');
+    termUiMoveCursorDown(1);
+    termUiAddVerticalPadding('|', borderHeight);
+}
+void termUiDrawBox(int width, int height) {
+    termUiSaveCursorPosition();
+    termUiDrawHorizontalBorder(width);
+    termUiMoveCursorLeft(1);
+    termUiDrawVerticalBorder(height);
+    termUiRestoreCursorPosition();
+    termUiDrawVerticalBorder(height);
+    termUiDrawHorizontalBorder(width);
+}

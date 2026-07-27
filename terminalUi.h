@@ -1,5 +1,6 @@
 #ifndef TERMINALUI_H
 #define TERMINALUI_H
+#include <stdio.h>
 
 typedef enum {
     TERMUI_DIRECTION_UP,
@@ -26,4 +27,8 @@ void termUiRestoreCursorPosition(void);
 void termUiClearScreen(void);
 void termUiMoveCursorHome(void);
 void termUiClearScreenAndHome(void);
+
+void termUiDrawHorizontalBorder(int borderLength);
+void termUiDrawVerticalBorder(int borderHeight);
+void termUiDrawBox(int width, int height);
 #endif
