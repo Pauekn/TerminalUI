@@ -5,8 +5,7 @@ typedef enum {
   TERMINAL_DIR_RIGHT
 } TerminalCursorDirection;
 
-void termUiMoveCursor(TerminalCursorDirection cursorDirection,
-                      int directionCode);
+void termUiMoveCursor(TerminalCursorDirection cursorDirection, int direction);
 
 void termUimoveCursorUp(int amountOfPositionsUp);
 void termUiMoveCursorDown(int amountofPositionsDown);
