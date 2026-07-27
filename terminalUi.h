@@ -1,8 +1,8 @@
 typedef enum {
-  TERMINAL_DIR_UP,
-  TERMINAL_DIR_DOWN,
-  TERMINAL_DIR_LEFT,
-  TERMINAL_DIR_RIGHT
+  TERMINAL_DIRECTION_UP,
+  TERMINAL_DIRECTION_DOWN,
+  TERMINAL_DIRECTION_LEFT,
+  TERMINAL_DIRECTION_RIGHT
 } TerminalCursorDirection;
 
 void termUiMoveCursor(TerminalCursorDirection cursorDirection, int direction);
