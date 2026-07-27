@@ -80,7 +80,7 @@ static void termUiAddVerticalPadding(char paddingSymbol, int heightToPad) {
 void termUiDrawVerticalBorder(int borderHeight) {
     printCharacterWithoutMovingCursor('+');
     termUiMoveCursorDown(1);
-    termUiAddVerticalPadding('|', borderHeight);
+    termUiAddVerticalPadding('|', borderHeight - 2);
 }
 void termUiDrawBox(int width, int height) {
     termUiSaveCursorPosition();
