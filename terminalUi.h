@@ -31,4 +31,8 @@ void termUiClearScreenAndHome(void);
 void termUiDrawHorizontalBorder(int borderLength);
 void termUiDrawVerticalBorder(int borderHeight);
 void termUiDrawBox(int width, int height);
+
+void termUiDrawVerticalPanels(const int width, const int heights[],
+                              int amountOfPanels);
+
 #endif

@@ -1,6 +1,5 @@
 #include "terminalUi.h"
 #include <stdio.h>
-
 void termUiMoveCursor(TermUiCursorDirection cursorDirection,
                       int amountOfPositions) {
     char directionCode = '\0';
@@ -90,4 +89,12 @@ void termUiDrawBox(int width, int height) {
     termUiRestoreCursorPosition();
     termUiDrawVerticalBorder(height);
     termUiDrawHorizontalBorder(width);
+}
+
+void termUiDrawVerticalPanels(const int width, const int heights[],
+                              const int amountOfPanels) {
+    for (int i = 0; i < amountOfPanels; i++) {
+        termUiDrawBox(width, heights[i]);
+        termUiMoveCursorToColumn(0);
+    }
 }
